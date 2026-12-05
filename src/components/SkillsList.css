@@ -1,0 +1,31 @@
+.skills-section {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 3px solid var(--ink);
+  background-color: var(--blue);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-list li {
+  padding: 0.3rem 0.75rem;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .skills-section {
+    padding: 1.15rem;
+  }
+}

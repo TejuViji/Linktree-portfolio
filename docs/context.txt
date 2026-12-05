@@ -1,0 +1,48 @@
+Linktree-portfolio project context
+Last updated: 2026-12-05
+
+Purpose
+- Rebuild the class 5 Linktree-style page as a React application.
+- Keep project documentation and this continuation handoff in docs/.
+- Never record passwords, credentials, or private details here.
+
+Current project state
+- README.md documents the React MVP, prerequisites, and npm run commands.
+- Existing site files are in docs/old-site/: index.html, styles.css, and main.js.
+- The user wants the rebuild to include a dark mode button. A profile photo is not needed.
+- The inspected docs/old-site/index.html contains an intro/profile area, skills, social links, and a project card; it has no dark-mode control. docs/old-site/main.js is empty.
+- docs/old-site/styles.css provides responsive retro/pixel-art styling, hover effects, keyboard focus styling, and reduced-motion handling.
+- The React + Vite MVP is implemented at the repository root. The root index.html is the Vite entry; UI components and their styles are organized under src/.
+- src/data/links.js is the single source of social, email, and project link labels and destinations.
+- The MVP shows the profile name, selected legacy email/school details, skills list, four social link buttons, project card, and a session-only dark mode toggle.
+- The dark mode toggle uses react-icons for its sun/moon indicator. No profile photo or social icons were added.
+- The original root main.js and styles.css were restored as requested; main.js is empty and styles.css remains the legacy stylesheet. The React app uses src/ styles instead.
+- README.md has npm install, run, test, build, and phone-preview instructions. No backend is used.
+- Three Vitest tests pass, and the Vite production build succeeds. A local browser check confirmed the theme toggle works and the page has no horizontal overflow at 320px.
+- Cross-platform checks on macOS and physical-phone checks remain to be done by the user; implementation and local verification ran on Windows.
+
+What we discussed / decisions
+- Create a structured app requirements document at docs/APP.md before writing code.
+- Rebuild in React and preserve the original page's functionality, including dark mode.
+- Add a dark mode button to the React rebuild; it is not present in the old-site files.
+- Do not spend time sourcing or adding a profile photo.
+- MVP scope: profile name, existing link buttons (preserve labels, destinations, and order), dark mode, and a good phone layout.
+- The user later requested selected legacy body content and chose to include the email and school/class details, skills list, and project card.
+- Keep the selected body content from the legacy page; do not add a profile photo or unrelated sections.
+- Animations, smoother transitions, a changing cursor, and a QR code are later ideas, not first-phase requirements.
+- docs/MVP.md defines the first-version requirements and completion checklist. It is the source of truth for MVP scope; docs/APP.md provides broader planning context.
+- docs/BUILD.md defines the implementation plan: React + Vite, plain JavaScript/JSX, npm, react-icons for the theme toggle indicator, Vitest 5, separate component files, and all links centralized in src/data/links.js.
+- The app is client-side only with no backend. Vite's local dev server is for preview; the production build is static.
+- Target laptop and phone browsers on macOS and Windows; use Vite's local network URL for physical phone checks.
+- Vitest 5 is the requested test runner; use a Node.js release supported by its engine requirements (22.12 LTS is the recommended baseline).
+- Match the existing old page's visual style; don't assume copied-prompt details such as a photo or icons are real features.
+- Start in light mode to match the old page; dark mode is a session-only toggle for the MVP.
+- Add short comments above every function and concise comments at important integration points.
+- README.md must include prerequisites and npm install/dev/test/build instructions.
+- The app is now implemented and its targeted tests and production build pass; docs/BUILD.md notes that react-icons is used for the theme toggle indicator only.
+
+Next
+- Open the app with `npm run dev`; use `npm run dev -- --host 0.0.0.0` and the printed network URL for a phone on the same Wi-Fi.
+- Complete the remaining macOS and physical-phone checks from docs/BUILD.md.
+- After the MVP, revisit the deferred animation, cursor, and QR-code ideas if desired.
+- Update this file after meaningful decisions or milestones.

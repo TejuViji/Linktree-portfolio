@@ -1,0 +1,44 @@
+.link-button {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: transform 120ms steps(2, end), box-shadow 120ms steps(2, end);
+}
+
+.link-button:nth-child(4n + 1) {
+  background: var(--orange);
+}
+
+.link-button:nth-child(4n + 2) {
+  background: var(--yellow);
+}
+
+.link-button:nth-child(4n + 3) {
+  background: var(--blue);
+}
+
+.link-button:nth-child(4n) {
+  background: var(--purple);
+}
+
+.link-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.link-button:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
