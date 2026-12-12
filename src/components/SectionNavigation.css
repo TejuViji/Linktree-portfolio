@@ -1,0 +1,60 @@
+.section-header {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 2;
+  scroll-margin-top: 5rem;
+}
+
+.section-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border: 3px solid var(--ink);
+  background-color: var(--purple);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.section-navigation a {
+  padding: 0.4rem 0.65rem;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.section-navigation a:nth-child(1) {
+  background-color: var(--yellow);
+}
+
+.section-navigation a:nth-child(2) {
+  background-color: var(--mint);
+}
+
+.section-navigation a:nth-child(3) {
+  background-color: var(--coral);
+}
+
+.section-navigation a:nth-child(4) {
+  background-color: var(--blue);
+}
+
+.section-navigation a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.section-navigation a:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .section-navigation {
+    gap: 0.45rem;
+    padding: 0.65rem;
+  }
+}

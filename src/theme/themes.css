@@ -1,0 +1,29 @@
+.app-shell[data-theme='light'] {
+  color-scheme: light;
+  --ink: #1b254b;
+  --paper: #eff3ff;
+  --blue: #78dce8;
+  --mint: #93f4d0;
+  --pink: #f7a8d8;
+  --coral: #ff9a8b;
+  --yellow: #ffd166;
+  --purple: #c4b5fd;
+  --orange: #ffb86b;
+  --card: #ffffff;
+  --grid-line: rgba(27, 37, 75, 0.07);
+}
+
+.app-shell[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f4f4ff;
+  --paper: #171c35;
+  --blue: #22566a;
+  --mint: #255a52;
+  --pink: #683c62;
+  --coral: #754340;
+  --yellow: #675326;
+  --purple: #4a4176;
+  --orange: #74502f;
+  --card: #252b48;
+  --grid-line: rgba(235, 235, 255, 0.08);
+}

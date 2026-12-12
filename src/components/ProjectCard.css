@@ -1,15 +1,7 @@
-.project-section {
-  padding: clamp(1.25rem, 5vw, 2rem);
-  border: 3px solid var(--ink);
-  background-color: var(--pink);
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
 .project-card {
-  max-width: 600px;
-  padding: 1.1rem;
+  padding: 1.25rem;
   border: 3px solid var(--ink);
-  background: var(--card);
+  background-color: var(--card);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
@@ -39,12 +31,15 @@
 .project-status {
   padding: 0.2rem 0.65rem;
   border: 2px solid var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
+  background-color: var(--yellow);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+.project-status--completed {
+  background-color: var(--mint);
 }
 
 .project-description {
@@ -53,7 +48,7 @@
 }
 
 @media (max-width: 520px) {
-  .project-section {
-    padding: 1.15rem;
+  .project-card {
+    padding: 1rem;
   }
 }

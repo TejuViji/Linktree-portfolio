@@ -1,11 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { ThemeProvider } from './theme/ThemeProvider.jsx';
 import './index.css';
 
-// Mounts the Linktree application into the page.
+// Wraps the page with shared theme state before mounting React.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </StrictMode>,
 );

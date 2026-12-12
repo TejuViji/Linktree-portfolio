@@ -1,31 +1,27 @@
-import { useState } from 'react';
 import LinkButtons from './components/LinkButtons.jsx';
-import ProjectCard from './components/ProjectCard.jsx';
-import ProfileName from './components/ProfileName.jsx';
+import ProfileHeader from './components/ProfileHeader.jsx';
+import ProjectsSection from './components/ProjectsSection.jsx';
+import SectionNavigation from './components/SectionNavigation.jsx';
 import SkillsList from './components/SkillsList.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
+import { useTheme } from './hooks/useTheme.js';
 import './App.css';
 
-// Composes the profile, link buttons, and session-only theme state.
+// Composes the profile, link buttons, and theme controls.
 export default function App() {
-  const [theme, setTheme] = useState('light');
-  const isDark = theme === 'dark';
-
-  // Switches the page between the light and dark themes.
-  function handleThemeToggle() {
-    setTheme(theme === 'light' ? 'dark' : 'light');
-  }
+  const { theme } = useTheme();
 
   return (
     <main className="app-shell" data-theme={theme}>
       <div className="app-content">
+        <SectionNavigation />
         <div className="toolbar">
-          <ThemeToggle isDark={isDark} onToggle={handleThemeToggle} />
+          <ThemeToggle />
         </div>
-        <ProfileName />
+        <ProfileHeader />
         <SkillsList />
         <LinkButtons />
-        <ProjectCard />
+        <ProjectsSection />
       </div>
     </main>
   );

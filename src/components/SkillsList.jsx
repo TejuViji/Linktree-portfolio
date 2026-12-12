@@ -1,18 +1,25 @@
+import { skills } from '../data/profile.js';
 import './SkillsList.css';
 
-// Renders the skills listed in the legacy page.
+// Displays the skills from the original Linktree portfolio.
 export default function SkillsList() {
   return (
-    <section className="skills-section" aria-labelledby="skills-title">
+    <section
+      className="skills-section"
+      id="skills"
+      aria-labelledby="skills-title"
+    >
       <h2 className="section-title" id="skills-title">
         My Skills
       </h2>
       <ul className="skills-list">
-        <li>Python</li>
-        <li>Flask</li>
-        <li>HTML</li>
-        <li>AI-development experiences</li>
+        {skills.map(renderSkill)}
       </ul>
     </section>
   );
+}
+
+// Converts one skill into a labeled list item.
+function renderSkill(skill) {
+  return <li key={skill}>{skill}</li>;
 }

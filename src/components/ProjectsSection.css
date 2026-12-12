@@ -1,0 +1,17 @@
+.project-section {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 3px solid var(--ink);
+  background-color: var(--coral);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.project-list {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 520px) {
+  .project-section {
+    padding: 1.15rem;
+  }
+}

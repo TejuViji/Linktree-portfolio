@@ -1,24 +1,29 @@
-import { projectLink } from '../data/links.js';
+import { projectLinks } from '../data/links.js';
 import './ProjectCard.css';
 
-// Displays the legacy project title, status, and description.
-export default function ProjectCard() {
+// Displays a project card and links it only when a real destination exists.
+export default function ProjectCard({ project }) {
+  const projectLink = projectLinks[project.id];
+
   return (
-    <section className="project-section" aria-labelledby="projects-title">
-      <h2 className="section-title" id="projects-title">
-        Projects
-      </h2>
-      <article className="project-card">
-        <div className="project-card-heading">
-          <h3 className="project-name">
-            <a href={projectLink.href}>{projectLink.label}</a>
-          </h3>
-          <span className="project-status">In progress</span>
-        </div>
-        <p className="project-description">
-          A biology educational website with interactive simulations.
-        </p>
-      </article>
-    </section>
+    <article className="project-card">
+      <div className="project-card-heading">
+        <h3 className="project-name">
+          {projectLink ? (
+            <a href={projectLink.href}>{project.name}</a>
+          ) : (
+            project.name
+          )}
+        </h3>
+        {project.status && (
+          <span
+            className={`project-status${project.status === 'Completed' ? ' project-status--completed' : ''}`}
+          >
+            {project.status}
+          </span>
+        )}
+      </div>
+      <p className="project-description">{project.description}</p>
+    </article>
   );
 }

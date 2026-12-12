@@ -1,21 +1,23 @@
-# Linktree Portfolio
+# Tejas Vijayagopal - Linktree
 
-A responsive Linktree-style page built with React and Vite. The MVP includes the profile name, selected legacy email and school details, skills, social link buttons, project card, and a light/dark mode toggle. It does not use a backend.
+A responsive Linktree-style page built with React and Vite. It restores the archived profile name, school/class details, email, skills, social links, and Biobyte project, and adds the supplied T-Hub and Linktree portfolio details. It includes a colorful section-navigation header, accessible light/dark mode toggle, and a phone-friendly layout, with a refreshed pixel-art-inspired palette.
+
+The Projects section includes Biobyte, T-Hub (in progress), and Linktree portfolio (completed) with the descriptions and GitHub links provided. Technology lists can be added when supplied. Download the supplied resume from the CV box below the email in the profile card.
 
 ## Requirements
 
-- Node.js 22.12 LTS or another version supported by Vitest 5 (`^22.12.0`, `^24.0.0`, or `>=26.0.0`).
-- npm (included with Node.js).
+- Node.js `^22.12.0`, `^24.0.0`, or `>=26.0.0`.
+- npm, included with Node.js.
 
 ## Install and run
 
-Install dependencies:
+Install the project's dependencies:
 
 ```sh
 npm install
 ```
 
-Start the local development preview:
+Start the local development server:
 
 ```sh
 npm run dev
@@ -29,7 +31,7 @@ To open the page on a phone connected to the same Wi-Fi network as your computer
 npm run dev -- --host 0.0.0.0
 ```
 
-Open the network URL printed by Vite on the phone.
+Open the network URL printed by Vite on the phone. On Windows, use PowerShell; on macOS, use Terminal. Allow the development server through the computer's firewall for the private network if needed.
 
 ## Tests and production build
 
@@ -45,14 +47,14 @@ Create a static production build:
 npm run build
 ```
 
-The output is in `dist/`. No backend or server-side code is required. To preview the build locally, run:
+The production files are written to `dist/`. Preview that build locally with:
 
 ```sh
 npm run preview
 ```
 
-## Updating links
+## Updating profile and links
 
-All social, email, and project link labels and destinations are in [`src/data/links.js`](./src/data/links.js). Update them there; the page renders its links from that one file.
+The profile name and short description are in [`src/data/profile.js`](./src/data/profile.js). All active link labels and destinations are centralized in [`src/data/links.js`](./src/data/links.js).
 
-The page's visual reference and implementation notes are in [`docs/BUILD.md`](./docs/BUILD.md), and the MVP acceptance criteria are in [`docs/MVP.md`](./docs/MVP.md).
+The first-version scope and future work are documented in [`docs/MVP.md`](./docs/MVP.md), with implementation and verification instructions in [`docs/BUILD.md`](./docs/BUILD.md).

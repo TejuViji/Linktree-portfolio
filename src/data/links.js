@@ -1,4 +1,4 @@
-// Keeps the page's link labels and destinations in one place.
+// Keeps the social link labels and destinations in their original order.
 export const links = [
   {
     id: 'youtube',
@@ -22,12 +22,24 @@ export const links = [
   },
 ];
 
+// Provides the email link shown with the profile details.
 export const emailLink = {
   label: 'Email: tejas.vijayagopal@gmail.com',
   href: 'mailto:tejas.vijayagopal@gmail.com',
 };
 
-export const projectLink = {
-  label: 'Biobyte',
-  href: 'https://github.com/TejuViji/Biobyte',
+// Keeps the URL for each project that has a real destination.
+export const projectLinks = {
+  biobyte: {
+    label: 'Biobyte',
+    href: 'https://github.com/TejuViji/Biobyte',
+  },
+  't-hub': {
+    label: 'T-Hub',
+    href: 'https://github.com/TejuViji/T-Hub---New-Tab-Extension',
+  },
+  'linktree-portfolio': {
+    label: 'Linktree portfolio',
+    href: 'https://github.com/TejuViji/Linktree-portfolio',
+  },
 };

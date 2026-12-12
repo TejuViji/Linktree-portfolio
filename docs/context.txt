@@ -1,48 +1,36 @@
 Linktree-portfolio project context
-Last updated: 2026-12-05
+Last updated: 2026-12-11
 
-Purpose
-- Rebuild the class 5 Linktree-style page as a React application.
-- Keep project documentation and this continuation handoff in docs/.
-- Never record passwords, credentials, or private details here.
+## Current direction
+- Build a React + Vite portfolio using plain JavaScript/JSX and npm. Keep the implementation understandable and use real, owner-provided content.
+- The full assignment is captured in APP.md: section navigation, hero, about, skills, at least three projects, education/experience, contact links and form, footer, and a visitor-accessible CV PDF.
+- The implemented first version is intentionally a Linktree-style page with the profile, skills, link buttons, project cards, dark mode, and a polished phone layout. Broader portfolio features are later work.
+- The first version has a colored sticky anchor-navigation header for Profile, Skills, Links, and Projects. Each link scrolls directly to its matching section; a collapsible phone menu remains later work.
+- Keep the pixel-art-inspired look but use the refreshed palette and white profile/details card. Default to light theme.
+- Keep link destinations in src/data/links.js; keep profile, skills, and project copy in src/data/profile.js. Organize components, hooks, theme, and tests in separate files.
+- Add a short comment above every function and concise comments at important integration points.
+- Use Vitest 5 and a few focused tests. README.md documents installation, running, testing, building, and phone preview.
+- Animations and a custom cursor remain optional later work.
 
-Current project state
-- README.md documents the React MVP, prerequisites, and npm run commands.
-- Existing site files are in docs/old-site/: index.html, styles.css, and main.js.
-- The user wants the rebuild to include a dark mode button. A profile photo is not needed.
-- The inspected docs/old-site/index.html contains an intro/profile area, skills, social links, and a project card; it has no dark-mode control. docs/old-site/main.js is empty.
-- docs/old-site/styles.css provides responsive retro/pixel-art styling, hover effects, keyboard focus styling, and reduced-motion handling.
-- The React + Vite MVP is implemented at the repository root. The root index.html is the Vite entry; UI components and their styles are organized under src/.
-- src/data/links.js is the single source of social, email, and project link labels and destinations.
-- The MVP shows the profile name, selected legacy email/school details, skills list, four social link buttons, project card, and a session-only dark mode toggle.
-- The dark mode toggle uses react-icons for its sun/moon indicator. No profile photo or social icons were added.
-- The original root main.js and styles.css were restored as requested; main.js is empty and styles.css remains the legacy stylesheet. The React app uses src/ styles instead.
-- README.md has npm install, run, test, build, and phone-preview instructions. No backend is used.
-- Three Vitest tests pass, and the Vite production build succeeds. A local browser check confirmed the theme toggle works and the page has no horizontal overflow at 320px.
-- Cross-platform checks on macOS and physical-phone checks remain to be done by the user; implementation and local verification ran on Windows.
+## Current project state
+- The React + Vite MVP is implemented in the repository root. index.html is the Vite mount document.
+- The profile includes Tejas Vijayagopal, Hillsborough High School/Class of 2028, the archived email/social links, the original skills plus React/Vite/CSS, and the added sentence: "An aspiring web developer who aspires to create interactive full stack websites".
+- The Projects section contains Biobyte, T-Hub, and Linktree portfolio. T-Hub is marked "In progress"; Linktree portfolio is marked "Completed" with a green status box. Both use the exact user-provided descriptions and GitHub URLs. No technologies are invented because none were supplied for those projects.
+- The light/dark toggle defaults to light. The refreshed pixel-art palette includes a white profile/details card and coral, teal, lavender, and blue accents.
+- docs/APP.md describes the broader portfolio destination; docs/MVP.md describes the first release and deferred features; docs/BUILD.md documents structure, implementation, and checks.
+- The user requested removal of the pre-reset `docs/old_site/` snapshot; it has been deleted and should not be recreated unless requested.
+- Cleanup removed the unused empty root `main.js` and `styles.css` files and the generated `dist/` output. `npm run build` recreates `dist/`.
+- The owner supplied a DOCX resume, stored at public/Tejas-Vijayagopal-Resume.docx. A colorful CV mini-box below the profile email downloads it. The assignment's PDF format can be handled later if required.
+- Vitest uses its default exclusions; no archived test tree remains in the repository.
 
-What we discussed / decisions
-- Create a structured app requirements document at docs/APP.md before writing code.
-- Rebuild in React and preserve the original page's functionality, including dark mode.
-- Add a dark mode button to the React rebuild; it is not present in the old-site files.
-- Do not spend time sourcing or adding a profile photo.
-- MVP scope: profile name, existing link buttons (preserve labels, destinations, and order), dark mode, and a good phone layout.
-- The user later requested selected legacy body content and chose to include the email and school/class details, skills list, and project card.
-- Keep the selected body content from the legacy page; do not add a profile photo or unrelated sections.
-- Animations, smoother transitions, a changing cursor, and a QR code are later ideas, not first-phase requirements.
-- docs/MVP.md defines the first-version requirements and completion checklist. It is the source of truth for MVP scope; docs/APP.md provides broader planning context.
-- docs/BUILD.md defines the implementation plan: React + Vite, plain JavaScript/JSX, npm, react-icons for the theme toggle indicator, Vitest 5, separate component files, and all links centralized in src/data/links.js.
-- The app is client-side only with no backend. Vite's local dev server is for preview; the production build is static.
-- Target laptop and phone browsers on macOS and Windows; use Vite's local network URL for physical phone checks.
-- Vitest 5 is the requested test runner; use a Node.js release supported by its engine requirements (22.12 LTS is the recommended baseline).
-- Match the existing old page's visual style; don't assume copied-prompt details such as a photo or icons are real features.
-- Start in light mode to match the old page; dark mode is a session-only toggle for the MVP.
-- Add short comments above every function and concise comments at important integration points.
-- README.md must include prerequisites and npm install/dev/test/build instructions.
-- The app is now implemented and its targeted tests and production build pass; docs/BUILD.md notes that react-icons is used for the theme toggle indicator only.
+## Verification
+- After deleting the pre-reset snapshot and removing its Vitest exclusion, `npm run test` passed (1 test file, 3 tests).
+- `npm run build` passed with Vite 8.4.1 after the archive removal.
+- `git diff --check` passed.
+- Previous browser checks confirmed the theme toggle and no horizontal overflow at 320, 375, 768, and 1280 px. Physical-phone and macOS checks remain outstanding.
+- No dependencies were installed or package manifests changed.
 
-Next
-- Open the app with `npm run dev`; use `npm run dev -- --host 0.0.0.0` and the printed network URL for a phone on the same Wi-Fi.
-- Complete the remaining macOS and physical-phone checks from docs/BUILD.md.
-- After the MVP, revisit the deferred animation, cursor, and QR-code ideas if desired.
-- Update this file after meaningful decisions or milestones.
+## Next
+- Run `npm run dev` to open the app locally. For a phone on the same Wi-Fi, run `npm run dev -- --host 0.0.0.0` and use Vite's network URL.
+- Add owner-confirmed technologies for T-Hub and Linktree portfolio if/when provided.
+- Expand to the full portfolio only when requested. Keep this file updated after meaningful decisions and milestones.
